@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4957627291634903610}
   - component: {fileID: 7100378404328379266}
   m_Layer: 6
-  m_Name: Piso_6x6
+  m_Name: Piso_120x80
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,8 +29,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1319021451958067113}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: -0.1, z: 3}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -33.9, y: -0.1, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -153,64 +153,60 @@ MonoBehaviour:
     elementGroup: -1
     m_TextureGroup: -1
   m_SharedVertices:
-  - m_Vertices: 000000000d00000016000000
-  - m_Vertices: 010000000400000017000000
-  - m_Vertices: 020000000f00000010000000
-  - m_Vertices: 030000000600000011000000
-  - m_Vertices: 050000000800000015000000
-  - m_Vertices: 070000000a00000013000000
-  - m_Vertices: 090000000c00000014000000
-  - m_Vertices: 0b0000000e00000012000000
+  - m_Vertices: 00000000090000000c0000000d0000001600000017000000
+  - m_Vertices: 0200000003000000050000000f0000001000000011000000
+  - m_Vertices: 050000000b0000000e0000000c0000001400000015000000
+  - m_Vertices: 070000000a000000070000000e0000001200000013000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -3, y: -0.1, z: 3}
-  - {x: 3, y: -0.1, z: 3}
-  - {x: -3, y: 0.1, z: 3}
-  - {x: 3, y: 0.1, z: 3}
-  - {x: 3, y: -0.1, z: 3}
-  - {x: 3, y: -0.1, z: -3}
-  - {x: 3, y: 0.1, z: 3}
-  - {x: 3, y: 0.1, z: -3}
-  - {x: 3, y: -0.1, z: -3}
-  - {x: -3, y: -0.1, z: -3}
-  - {x: 3, y: 0.1, z: -3}
-  - {x: -3, y: 0.1, z: -3}
-  - {x: -3, y: -0.1, z: -3}
-  - {x: -3, y: -0.1, z: 3}
-  - {x: -3, y: 0.1, z: -3}
-  - {x: -3, y: 0.1, z: 3}
-  - {x: -3, y: 0.1, z: 3}
-  - {x: 3, y: 0.1, z: 3}
-  - {x: -3, y: 0.1, z: -3}
-  - {x: 3, y: 0.1, z: -3}
-  - {x: -3, y: -0.1, z: -3}
-  - {x: 3, y: -0.1, z: -3}
-  - {x: -3, y: -0.1, z: 3}
-  - {x: 3, y: -0.1, z: 3}
+  - {x: -60, y: -0.1, z: 40}
+  - {x: 60, y: -0.1, z: 40}
+  - {x: -60, y: 0.1, z: 40}
+  - {x: 60, y: 0.1, z: 40}
+  - {x: 60, y: -0.1, z: 40}
+  - {x: 60, y: -0.1, z: -40}
+  - {x: 60, y: 0.1, z: 40}
+  - {x: 60, y: 0.1, z: -40}
+  - {x: 60, y: -0.1, z: -40}
+  - {x: -60, y: -0.1, z: -40}
+  - {x: 60, y: 0.1, z: -40}
+  - {x: -60, y: 0.1, z: -40}
+  - {x: -60, y: -0.1, z: -40}
+  - {x: -60, y: -0.1, z: 40}
+  - {x: -60, y: 0.1, z: -40}
+  - {x: -60, y: 0.1, z: 40}
+  - {x: -60, y: 0.1, z: 40}
+  - {x: 60, y: 0.1, z: 40}
+  - {x: -60, y: 0.1, z: -40}
+  - {x: 60, y: 0.1, z: -40}
+  - {x: -60, y: -0.1, z: -40}
+  - {x: 60, y: -0.1, z: -40}
+  - {x: -60, y: -0.1, z: 40}
+  - {x: 60, y: -0.1, z: 40}
   m_Textures0:
-  - {x: 6, y: 0.79999995}
+  - {x: 120, y: 0.79999995}
   - {x: 0, y: 0.79999995}
-  - {x: 6, y: 1}
+  - {x: 120, y: 1}
   - {x: 0, y: 1}
-  - {x: 6, y: 0.79999995}
+  - {x: 80, y: 0.79999995}
   - {x: 0, y: 0.79999995}
-  - {x: 6, y: 1}
+  - {x: 80, y: 1}
   - {x: 0, y: 1}
-  - {x: 6, y: 0.79999995}
+  - {x: 120, y: 0.79999995}
   - {x: 0, y: 0.79999995}
-  - {x: 6, y: 1}
+  - {x: 120, y: 1}
   - {x: 0, y: 1}
-  - {x: 6, y: 0.79999995}
+  - {x: 80, y: 0.79999995}
   - {x: 0, y: 0.79999995}
-  - {x: 6, y: 1}
+  - {x: 80, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 6, y: 1}
-  - {x: 0, y: -5}
-  - {x: 6, y: -5}
-  - {x: 6, y: -5}
-  - {x: 0, y: -5}
-  - {x: 6, y: 1}
+  - {x: 120, y: 1}
+  - {x: 0, y: -79}
+  - {x: 120, y: -79}
+  - {x: 120, y: -79}
+  - {x: 0, y: -79}
+  - {x: 120, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -248,7 +244,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 70
+  m_VersionIndex: 247
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -268,8 +264,8 @@ MonoBehaviour:
   m_Shape:
     rid: 1173571603566428364
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 70
-  m_Size: {x: 6, y: 0.2, z: 6}
+  m_UnmodifiedMeshVersion: 244
+  m_Size: {x: 120, y: 0.2, z: 80}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
     version: 2
