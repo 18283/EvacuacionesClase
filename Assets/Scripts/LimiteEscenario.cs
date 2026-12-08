@@ -4,10 +4,9 @@ using UnityEngine;
 public class LimiteEscenario : MonoBehaviour
 {
     [SerializeField] ControladorPrimeraPersona controlador;
-    // Cubre todo el edificio (X -93.9..26) y el patio de encuentro
-    // (Entrada_40x80, X 25.9..65.9), ambos en Z -37..43, con margen.
-    // X: -97..69 | Y: -8.5..23.5 (Piso_4=17.9) | Z: -40..46
-    [SerializeField] Bounds limites = new Bounds(new Vector3(-14f, 7.5f, 3f), new Vector3(166f, 32f, 86f));
+    // Cubre todo el condominio: edificio + los 4 bordes (X -117.93..66.1, Z -61..67),
+    // con un pequeño margen. X: -120..69 | Y: -8.5..23.5 (Piso_4=17.9) | Z: -63.5..69.5
+    [SerializeField] Bounds limites = new Bounds(new Vector3(-25.92f, 7.5f, 3f), new Vector3(189.03f, 32f, 133f));
 
     Vector3 puntoInicio;
 
