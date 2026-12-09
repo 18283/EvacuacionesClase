@@ -1,0 +1,2 @@
+cd C:\UnityProjects\EvacuacionesClase
+"C:\Program Files\Unity\Hub\Editor\6000.4.9f1\Editor\Unity.exe" -projectPath "C:\UnityProjects\EvacuacionesClase" -quit -batchmode -executeMethod ColocarPuertaPrincipalTemporal.Colocar
