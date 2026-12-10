@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 using UnityEngine.AI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class PersonaEvacuando : MonoBehaviour
 {
@@ -27,19 +30,35 @@ public class PersonaEvacuando : MonoBehaviour
     [SerializeField] float distanciaPerderGuia = 7f;
     [SerializeField] float distanciaLlegadaPunto = 2.5f;
 
+    [Header("Persona herida (opcional)")]
+    [SerializeField] bool heridaTrasAlarma = false;
+    [SerializeField] float distanciaInteraccion = 2.5f;
+    [SerializeField] KeyCode teclaInteraccion = KeyCode.E;
+    [SerializeField] bool usarPosicionFijaAlHerirse = false;
+    [SerializeField] Vector3 posicionHeridaFija = Vector3.zero;
+
     NavMeshAgent agente;
     Vector3 positionCuerpo;
+    Quaternion rotacionCuerpo;
     Vector3 origen;
     bool evacuando;
     float tiempoEspera;
     bool esperandoGuia;
     bool fueGuiada;
+    bool estaHerida;
+    bool fueRescatada;
+    bool llegoAlPuntoEncuentro;
+
+    public bool LlegoAlPuntoEncuentro => llegoAlPuntoEncuentro;
 
     void Awake()
     {
         agente = GetComponent<NavMeshAgent>();
         if (cuerpo != null)
+        {
             positionCuerpo = cuerpo.localPosition;
+            rotacionCuerpo = cuerpo.localRotation;
+        }
         origen = transform.position;
     }
 
@@ -56,6 +75,27 @@ public class PersonaEvacuando : MonoBehaviour
     {
         evacuando = true;
         if (agente == null || puntoEncuentro == null) return;
+
+        // Persona herida tras la alarma: queda recostada hasta que el jugador la ayude con E.
+        if (heridaTrasAlarma && !fueRescatada)
+        {
+            estaHerida = true;
+            esperandoGuia = false;
+
+            if (usarPosicionFijaAlHerirse)
+            {
+                MoverAPosicionHeridaFija();
+            }
+
+            if (agente.isOnNavMesh)
+            {
+                agente.isStopped = true;
+                agente.ResetPath();
+            }
+            PonerHerida();
+            Debug.Log(name + " está herida. Acércate y presiona E para ayudarla.");
+            return;
+        }
 
         // Esta persona se desorienta al sonar la alarma y espera a que el jugador la guíe.
         if (requiereGuia && !fueGuiada)
@@ -77,6 +117,12 @@ public class PersonaEvacuando : MonoBehaviour
 
     void Update()
     {
+        if (estaHerida)
+        {
+            RevisarRescate();
+            return;
+        }
+
         AnimarCuerpo();
 
         if (esperandoGuia || (requiereGuia && evacuando && !fueGuiada))
@@ -85,7 +131,25 @@ public class PersonaEvacuando : MonoBehaviour
             return;
         }
 
-        if (!deambularAntesDeAlarma || evacuando || agente == null) return;
+        if (agente == null) return;
+
+        // Marcar llegada al punto para personas que evacúan solas (no guiadas).
+        if (evacuando && !requiereGuia && !llegoAlPuntoEncuentro && puntoEncuentro != null)
+        {
+            float dist = Vector3.Distance(transform.position, puntoEncuentro.position);
+            if (dist <= distanciaLlegadaPunto)
+            {
+                llegoAlPuntoEncuentro = true;
+                if (agente.isOnNavMesh)
+                {
+                    agente.isStopped = true;
+                    agente.ResetPath();
+                }
+                Debug.Log(name + " llegó al punto de encuentro.");
+            }
+        }
+
+        if (!deambularAntesDeAlarma || evacuando) return;
         if (!agente.isOnNavMesh) return;
 
         if (!agente.pathPending && agente.remainingDistance <= agente.stoppingDistance + 0.2f)
@@ -102,13 +166,7 @@ public class PersonaEvacuando : MonoBehaviour
     {
         if (agente == null || puntoEncuentro == null) return;
 
-        Transform jugador = null;
-        if (Camera.main != null) jugador = Camera.main.transform;
-        if (jugador == null)
-        {
-            var go = GameObject.FindGameObjectWithTag("Player");
-            if (go != null) jugador = go.transform;
-        }
+        Transform jugador = ObtenerJugador();
         if (jugador == null) return;
 
         // Si ya llegó al punto de encuentro, se queda ahí.
@@ -117,6 +175,7 @@ public class PersonaEvacuando : MonoBehaviour
         {
             esperandoGuia = false;
             fueGuiada = true;
+            llegoAlPuntoEncuentro = true;
             if (agente.isOnNavMesh)
             {
                 agente.isStopped = true;
@@ -160,6 +219,87 @@ public class PersonaEvacuando : MonoBehaviour
             {
                 esperandoGuia = true;
             }
+        }
+    }
+
+    void RevisarRescate()
+    {
+        if (agente == null || puntoEncuentro == null) return;
+
+        Transform jugador = ObtenerJugador();
+        if (jugador == null) return;
+
+        float distancia = Vector3.Distance(transform.position, jugador.position);
+        if (distancia <= distanciaInteraccion && InteraccionPresionada())
+        {
+            fueRescatada = true;
+            estaHerida = false;
+            esperandoGuia = false;
+            fueGuiada = false;
+            evacuando = true;
+            requiereGuia = true; // tras ser rescatada, sigue al jugador hasta el punto de encuentro
+            LevantarHerida();
+
+            if (agente.isOnNavMesh)
+            {
+                agente.isStopped = false;
+                agente.SetDestination(jugador.position);
+            }
+
+            Debug.Log(name + " fue ayudada por el jugador. Ahora lo sigue hasta el punto de encuentro.");
+        }
+    }
+
+    bool InteraccionPresionada()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(teclaInteraccion);
+#endif
+    }
+
+    Transform ObtenerJugador()
+    {
+        if (Camera.main != null) return Camera.main.transform;
+        var go = GameObject.FindGameObjectWithTag("Player");
+        return go != null ? go.transform : null;
+    }
+
+    void PonerHerida()
+    {
+        if (cuerpo == null) return;
+        // Recostada en el suelo (visual). El NavMeshAgent queda en su posición.
+        cuerpo.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        cuerpo.localPosition = new Vector3(0f, 0.25f, 0f);
+    }
+
+    void LevantarHerida()
+    {
+        if (cuerpo == null) return;
+        cuerpo.localRotation = rotacionCuerpo;
+        cuerpo.localPosition = positionCuerpo;
+    }
+
+    void MoverAPosicionHeridaFija()
+    {
+        Vector3 destino = posicionHeridaFija;
+
+        // Alinear altura al NavMesh cercano para evitar flotar.
+        if (NavMesh.SamplePosition(destino, out var hit, 2.0f, NavMesh.AllAreas))
+            destino = hit.position;
+
+        if (agente != null)
+        {
+            bool warped = false;
+            if (agente.enabled)
+                warped = agente.Warp(destino);
+            if (!warped)
+                transform.position = destino;
+        }
+        else
+        {
+            transform.position = destino;
         }
     }
 
