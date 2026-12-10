@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public class GestorEmergencia : MonoBehaviour
 {
 
-    [SerializeField] float segundosAntesDeEmpezar = 5f;
+    [SerializeField] float segundosAntesDeEmpezar = 20f;
     [SerializeField] UnityEvent alIniciarEmergencia;
 
     void Start()
