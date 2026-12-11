@@ -21,6 +21,9 @@ public class Fuego : MonoBehaviour
     bool encendido;
     SaludJugador jugadorDentro;   // el jugador, mientras está dentro de la zona del fuego
 
+    public bool EsGrande => grande;
+    public bool EstaEncendido => encendido;
+
     void Awake()
     {
         if (luz != null) luz.enabled = false;
@@ -58,6 +61,20 @@ public class Fuego : MonoBehaviour
         grande = true;
         AplicarTamano();
         if (!encendido) Encender();
+    }
+
+    public bool IntentarApagar()
+    {
+        if (!encendido) return false;
+        if (grande) return false; // los grandes no se apagan
+
+        encendido = false;
+        if (llamas != null) llamas.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (humo != null) humo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (luz != null) luz.enabled = false;
+        if (sonido != null) sonido.Stop();
+        jugadorDentro = null;
+        return true;
     }
 
     void AplicarTamano()

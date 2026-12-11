@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 // Mueve al jugador en primera persona con CharacterController e Input Actions.
 [RequireComponent(typeof(CharacterController))]
@@ -20,13 +21,27 @@ public class ControladorPrimeraPersona : MonoBehaviour
     [SerializeField] float sensibilidad = 0.12f;
     [SerializeField] float limiteVertical = 85f;
 
+    [Header("Agacharse")]
+    [SerializeField] Key teclaAgacharse = Key.C;
+    [SerializeField] float alturaDePie = 1.8f;
+    [SerializeField] float alturaAgachado = 1.0f;
+    [SerializeField] float camaraYDePie = 1.6f;
+    [SerializeField] float camaraYAgachado = 0.9f;
+    [SerializeField] TMP_Text textoAgachado;
+
     CharacterController controlador;
     float velocidadVertical;
     float giroVertical;
+    bool agachado;
+
+    public bool EstaAgachado => agachado;
 
     void Awake()
     {
         controlador = GetComponent<CharacterController>();
+        alturaDePie = controlador.height;
+        camaraYDePie = camara != null ? camara.localPosition.y : camaraYDePie;
+        AplicarAgachado(false);
     }
 
     void OnEnable()
@@ -46,8 +61,38 @@ public class ControladorPrimeraPersona : MonoBehaviour
 
     void Update()
     {
+        ManejarAgachado();
         Mirar();
         Mover();
+    }
+
+    void ManejarAgachado()
+    {
+        if (Keyboard.current == null) return;
+        if (Keyboard.current[teclaAgacharse].wasPressedThisFrame)
+        {
+            AplicarAgachado(!agachado);
+        }
+    }
+
+    void AplicarAgachado(bool valor)
+    {
+        agachado = valor;
+
+        float altura = agachado ? alturaAgachado : alturaDePie;
+        float centroY = altura / 2f;
+        controlador.height = altura;
+        controlador.center = new Vector3(0f, centroY, 0f);
+
+        if (camara != null)
+        {
+            var p = camara.localPosition;
+            p.y = agachado ? camaraYAgachado : camaraYDePie;
+            camara.localPosition = p;
+        }
+
+        if (textoAgachado != null)
+            textoAgachado.text = agachado ? "Agachado (C para levantarte)" : "";
     }
 
     void Mirar()
