@@ -285608,6 +285608,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2924982103876574739, guid: 17403d095c1545d4fa114edf2a6db781, type: 3}
   m_PrefabInstance: {fileID: 214657529}
   m_PrefabAsset: {fileID: 0}
+--- !u!134 &214721270
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!43 &214755832
 Mesh:
   m_ObjectHideFlags: 0
@@ -384395,9 +384408,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 822347740}
     m_Modifications:
+    - target: {fileID: 225254687705021431, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
+      propertyPath: bloqueaSalidaPrincipal
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 81.899994
+      value: 168.3
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.y
@@ -384405,7 +384422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.6
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -384439,6 +384456,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fuego_PB_3
       objectReference: {fileID: 0}
+    - target: {fileID: 8969019245150766675, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 214721270}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -490304,11 +490325,9 @@ MonoBehaviour:
   - {fileID: 1111452673}
   - {fileID: 209711717}
   fuegosPequenosProgramados:
-  - {fileID: 880913933}
   - {fileID: 1691750148}
   - {fileID: 1619382635}
   fuegosGrandesProgramados:
-  - {fileID: 296037493}
   - {fileID: 1712767536}
   - {fileID: 1677518205}
   - {fileID: 1562742405}
@@ -490317,6 +490336,10 @@ MonoBehaviour:
   intervaloGrandes: 75
   retardoPrimerPequeno: 35
   retardoPrimerGrande: 75
+  fuegoPB3: {fileID: 296037493}
+  tiempoPB3: 35
+  fuegoPB2: {fileID: 880913933}
+  tiempoPB2: 35
 --- !u!4 &382061909
 Transform:
   m_ObjectHideFlags: 0
@@ -563107,6 +563130,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 436593471}
   m_CullTransparentMesh: 1
+--- !u!134 &436600766
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!43 &436649226
 Mesh:
   m_ObjectHideFlags: 0
@@ -1152213,9 +1152249,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 822347740}
     m_Modifications:
+    - target: {fileID: 225254687705021431, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
+      propertyPath: bloqueaSalidaPrincipal
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 147.4
+      value: 168.3
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1152223,7 +1152263,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10
+      value: 27.5
       objectReference: {fileID: 0}
     - target: {fileID: 2178739826792768801, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1152257,6 +1152297,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fuego_PB_2
       objectReference: {fileID: 0}
+    - target: {fileID: 8969019245150766675, guid: 420d71a373d1249168490f3ba68445ba, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 436600766}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1369970,8 +1370014,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1397228,8 +1397274,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1435747,8 +1435795,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1692445,8 +1692495,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1786091,8 +1786143,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1823993,8 +1824047,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1837048,8 +1837104,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1848545,8 +1848603,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -1977912,8 +1977972,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2060565,8 +2060627,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2376712,8 +2376776,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2533966,8 +2534032,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2553869,8 +2553937,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2662381,8 +2662451,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -2750968,8 +2751040,10 @@ Material:
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses:
+  - MOTIONVECTORS
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3

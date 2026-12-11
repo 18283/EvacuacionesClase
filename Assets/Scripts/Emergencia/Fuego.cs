@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 
 // Un foco de fuego. Está apagado hasta que empieza la emergencia.
 // Encendido, quema al jugador que entra en su zona.
@@ -17,15 +18,23 @@ public class Fuego : MonoBehaviour
     [Header("Tamaño")]
     [SerializeField] bool iniciarEncendido = false;
     [SerializeField] bool grande = false;
+    [SerializeField] bool bloqueaSalidaPrincipal = false;
 
     bool encendido;
     SaludJugador jugadorDentro;   // el jugador, mientras está dentro de la zona del fuego
+    NavMeshObstacle obstaculo;
 
     public bool EsGrande => grande;
     public bool EstaEncendido => encendido;
 
     void Awake()
     {
+        obstaculo = GetComponent<NavMeshObstacle>();
+        if (obstaculo != null)
+        {
+            obstaculo.carving = true;
+            obstaculo.enabled = false; // solo bloquea cuando el fuego esté encendido
+        }
         if (luz != null) luz.enabled = false;
         AplicarTamano();
         if (iniciarEncendido) Encender();
@@ -40,6 +49,19 @@ public class Fuego : MonoBehaviour
         if (humo != null) humo.Play();
         if (luz != null) luz.enabled = true;
         if (sonido != null) sonido.Play();
+        if (obstaculo != null) obstaculo.enabled = true;
+
+        // Si este fuego bloquea la salida principal, todos toman la ruta alternativa por las puertas traseras.
+        if (bloqueaSalidaPrincipal)
+        {
+            PersonaEvacuando.ActivarRutaAlternativaGlobal();
+        }
+        else
+        {
+            var personas = FindObjectsByType<PersonaEvacuando>(FindObjectsSortMode.None);
+            foreach (var p in personas)
+                p.RecalcularRutaAhora();
+        }
     }
 
     public void EncenderPequeno()
@@ -73,6 +95,7 @@ public class Fuego : MonoBehaviour
         if (humo != null) humo.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         if (luz != null) luz.enabled = false;
         if (sonido != null) sonido.Stop();
+        if (obstaculo != null) obstaculo.enabled = false;
         jugadorDentro = null;
         return true;
     }
@@ -107,6 +130,24 @@ public class Fuego : MonoBehaviour
             sphere.radius = grande ? 1.6f : 0.8f;
             sphere.center = new Vector3(0f, 1f, 0f);
             sphere.isTrigger = true;
+        }
+
+        if (obstaculo != null)
+        {
+            obstaculo.carving = true;
+            obstaculo.carveOnlyStationary = false;
+            // Ajustar tamaño del obstáculo para que bloquee el paso
+            if (obstaculo.shape == NavMeshObstacleShape.Box)
+            {
+                obstaculo.size = grande ? new Vector3(3.0f, 2.5f, 3.0f) : new Vector3(1.4f, 1.5f, 1.4f);
+                obstaculo.center = new Vector3(0f, 1f, 0f);
+            }
+            else
+            {
+                obstaculo.radius = grande ? 1.6f : 0.8f;
+                obstaculo.height = grande ? 2.5f : 1.5f;
+                obstaculo.center = new Vector3(0f, 1f, 0f);
+            }
         }
     }
 

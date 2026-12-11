@@ -48,8 +48,82 @@ public class PersonaEvacuando : MonoBehaviour
     bool estaHerida;
     bool fueRescatada;
     bool llegoAlPuntoEncuentro;
+    float tiempoRecalcularRuta;
+
+    // Ruta alternativa por la puerta trasera (se activa cuando la entrada principal se bloquea)
+    static readonly System.Collections.Generic.List<PersonaEvacuando> Todas = new System.Collections.Generic.List<PersonaEvacuando>();
+    bool rutaTrasera;
+    int indiceWaypoint;
+    Vector3[] waypoints;
+    float tiempoEsperaWaypoint;
+    int retriesWaypoint;
 
     public bool LlegoAlPuntoEncuentro => llegoAlPuntoEncuentro;
+
+    void OnEnable() { if (!Todas.Contains(this)) Todas.Add(this); }
+    void OnDisable() { Todas.Remove(this); }
+
+    public static void ActivarRutaAlternativaGlobal()
+    {
+        foreach (var p in Todas)
+        {
+            if (p != null) p.IniciarRutaTrasera();
+        }
+    }
+
+    void IniciarRutaTrasera()
+    {
+        if (!evacuando || estaHerida || esperandoGuia || requiereGuia || llegoAlPuntoEncuentro) return;
+        if (agente == null || !agente.isOnNavMesh) return;
+        if (rutaTrasera) return;
+        rutaTrasera = true;
+        indiceWaypoint = 0;
+        retriesWaypoint = 0;
+        ConstruirWaypoints();
+        IrAlWaypointActual();
+        Debug.Log(name + " usa ruta alternativa por puerta trasera.");
+    }
+
+    void ConstruirWaypoints()
+    {
+        float y = transform.position.y;
+        float[] pisos = { 0f, 4.5f, 9f, 13.5f, 18f };
+        float yPiso = pisos[0];
+        foreach (var py in pisos) if (y >= py - 1f) yPiso = py;
+
+        waypoints = new Vector3[]
+        {
+            new Vector3(-91f, yPiso, 3f),      // puerta trasera (interior, piso actual)
+            new Vector3(-97f, yPiso, 3f),     // salir al exterior oeste (mismo piso)
+            new Vector3(-97f, 0f, -22f),      // costado sur
+            new Vector3(-97f, 0f, -37f),      // rodear por el sur
+            new Vector3(26f, 0f, -37f),       // llegar al lado este por fuera
+            new Vector3(40.7f, 0f, -3.8f),    // punto de encuentro
+        };
+        for (int i = 0; i < waypoints.Length; i++)
+        {
+            if (NavMesh.SamplePosition(waypoints[i], out var hit, 3f, NavMesh.AllAreas))
+                waypoints[i] = hit.position;
+        }
+    }
+
+    void IrAlWaypointActual()
+    {
+        if (waypoints == null || indiceWaypoint >= waypoints.Length) return;
+        agente.isStopped = false;
+        agente.ResetPath();
+        agente.SetDestination(waypoints[indiceWaypoint]);
+    }
+
+    public void RecalcularRutaAhora()
+    {
+        if (!evacuando || llegoAlPuntoEncuentro || estaHerida || esperandoGuia || requiereGuia) return;
+        if (agente == null || puntoEncuentro == null || !agente.isOnNavMesh) return;
+        agente.isStopped = false;
+        agente.ResetPath();
+        agente.SetDestination(rutaTrasera && waypoints != null && indiceWaypoint < waypoints.Length ? waypoints[indiceWaypoint] : puntoEncuentro.position);
+        tiempoRecalcularRuta = 1.0f;
+    }
 
     void Awake()
     {
@@ -133,6 +207,12 @@ public class PersonaEvacuando : MonoBehaviour
 
         if (agente == null) return;
 
+        if (rutaTrasera && evacuando && !llegoAlPuntoEncuentro)
+        {
+            ProcesarRutaTrasera();
+            return;
+        }
+
         // Marcar llegada al punto para personas que evacúan solas (no guiadas).
         if (evacuando && !requiereGuia && !llegoAlPuntoEncuentro && puntoEncuentro != null)
         {
@@ -146,6 +226,30 @@ public class PersonaEvacuando : MonoBehaviour
                     agente.ResetPath();
                 }
                 Debug.Log(name + " llegó al punto de encuentro.");
+            }
+            else if (agente.isOnNavMesh)
+            {
+                // Recalcular solo si la ruta está bloqueada o el agente se quedó atascado.
+                tiempoRecalcularRuta -= Time.deltaTime;
+                bool rutaBloqueada = agente.hasPath && agente.pathStatus != NavMeshPathStatus.PathComplete;
+                bool atascado = !agente.pathPending && agente.remainingDistance > distanciaLlegadaPunto && agente.velocity.sqrMagnitude < 0.01f;
+                bool sinRuta = !agente.hasPath && !agente.pathPending;
+
+                if (rutaBloqueada || atascado || sinRuta)
+                {
+                    if (tiempoRecalcularRuta <= 0f)
+                    {
+                        agente.isStopped = false;
+                        agente.ResetPath();
+                        agente.SetDestination(puntoEncuentro.position);
+                        tiempoRecalcularRuta = 1.0f;
+                    }
+                }
+                else
+                {
+                    // ruta normal: no interrumpir
+                    if (tiempoRecalcularRuta <= 0f) tiempoRecalcularRuta = 0.5f;
+                }
             }
         }
 
@@ -364,6 +468,58 @@ public class PersonaEvacuando : MonoBehaviour
 
         // Reintentar en el prÃ³ximo ciclo
         tiempoEspera = Random.Range(0.5f, 1.5f);
+    }
+
+    void ProcesarRutaTrasera()
+    {
+        if (waypoints == null || indiceWaypoint >= waypoints.Length || !agente.isOnNavMesh) return;
+
+        Vector3 wp = waypoints[indiceWaypoint];
+        float dist = Vector3.Distance(transform.position, wp);
+
+        if (dist <= 3.0f)
+        {
+            indiceWaypoint++;
+            retriesWaypoint = 0;
+            if (indiceWaypoint >= waypoints.Length)
+            {
+                llegoAlPuntoEncuentro = true;
+                agente.isStopped = true;
+                agente.ResetPath();
+                Debug.Log(name + " llegó al punto de encuentro por ruta trasera.");
+                return;
+            }
+            IrAlWaypointActual();
+            return;
+        }
+
+        tiempoEsperaWaypoint -= Time.deltaTime;
+        bool rutaInvalida = agente.hasPath && agente.pathStatus != NavMeshPathStatus.PathComplete;
+        bool sinRuta = !agente.hasPath && !agente.pathPending;
+        bool atascado = !agente.pathPending && agente.remainingDistance > 3.5f && agente.velocity.sqrMagnitude < 0.01f;
+        if ((rutaInvalida || sinRuta || atascado) && tiempoEsperaWaypoint <= 0f)
+        {
+            retriesWaypoint++;
+            if (retriesWaypoint >= 4)
+            {
+                // No se puede alcanzar este waypoint: pasar al siguiente para no quedar congelado.
+                indiceWaypoint++;
+                retriesWaypoint = 0;
+                if (indiceWaypoint >= waypoints.Length)
+                {
+                    llegoAlPuntoEncuentro = true;
+                    agente.isStopped = true;
+                    agente.ResetPath();
+                    return;
+                }
+            }
+            IrAlWaypointActual();
+            tiempoEsperaWaypoint = 1.5f;
+        }
+        else if (agente.pathStatus == NavMeshPathStatus.PathComplete && agente.isStopped)
+        {
+            agente.isStopped = false;
+        }
     }
 
     void AnimarCuerpo()

@@ -17,6 +17,12 @@ public class GestorFuego : MonoBehaviour
     [SerializeField] float retardoPrimerPequeno = 35f;
     [SerializeField] float retardoPrimerGrande = 75f;
 
+    [Header("Fuegos PB con tiempo específico")]
+    [SerializeField] Fuego fuegoPB3;
+    [SerializeField] float tiempoPB3 = 40f;
+    [SerializeField] Fuego fuegoPB2;
+    [SerializeField] float tiempoPB2 = 100f;
+
     bool iniciado;
 
     void Start()
@@ -55,7 +61,17 @@ public class GestorFuego : MonoBehaviour
         StartCoroutine(EncenderSecuenciaPequenos());
         // Programar grandes
         StartCoroutine(EncenderSecuenciaGrandes());
+        // Tiempos específicos PB
+        StartCoroutine(EncenderFuegoGrandeEn(fuegoPB3, tiempoPB3));
+        StartCoroutine(EncenderFuegoGrandeEn(fuegoPB2, tiempoPB2));
         yield break;
+    }
+
+    IEnumerator EncenderFuegoGrandeEn(Fuego fuego, float segundos)
+    {
+        if (fuego == null) yield break;
+        yield return new WaitForSeconds(segundos);
+        fuego.EncenderGrande();
     }
 
     IEnumerator EncenderSecuenciaPequenos()
