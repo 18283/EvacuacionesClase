@@ -26,6 +26,7 @@ public class Fuego : MonoBehaviour
 
     public bool EsGrande => grande;
     public bool EstaEncendido => encendido;
+    public bool BloqueaSalidaPrincipal => bloqueaSalidaPrincipal;
 
     void Awake()
     {

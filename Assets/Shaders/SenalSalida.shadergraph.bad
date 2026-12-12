@@ -1,0 +1,59 @@
+{
+  "m_SGVersion": 3,
+  "m_Type": "UnityEditor.ShaderGraph.GraphData",
+  "m_ObjectId": "11111111222233334444555566667777",
+  "m_Properties": [
+    { "m_Id": "prop000100000000000000000000000001" }
+  ],
+  "m_Keywords": [],
+  "m_Dropdowns": [],
+  "m_CategoryData": [
+    { "m_Id": "cat0000100000000000000000000000001" }
+  ],
+  "m_Nodes": [
+    { "m_Id": "node000100000000000000000000000001" },
+    { "m_Id": "node000100000000000000000000000002" },
+    { "m_Id": "node000100000000000000000000000003" },
+    { "m_Id": "node000100000000000000000000000004" },
+    { "m_Id": "node000100000000000000000000000005" }
+  ],
+  "m_GroupDatas": [],
+  "m_StickyNoteDatas": [],
+  "m_Edges": [
+    {
+      "m_OutputSlot": { "m_Node": { "m_Id": "node000100000000000000000000000005" }, "m_SlotId": 0 },
+      "m_InputSlot": { "m_Node": { "m_Id": "node000100000000000000000000000004" }, "m_SlotId": 0 }
+    }
+  ],
+  "m_VertexContext": {
+    "m_Position": { "x": 0.0, "y": 0.0 },
+    "m_Blocks": [
+      { "m_Id": "blk0000100000000000000000000000001" },
+      { "m_Id": "blk0000100000000000000000000000002" },
+      { "m_Id": "blk0000100000000000000000000000003" }
+    ]
+  },
+  "m_FragmentContext": {
+    "m_Position": { "x": 0.0, "y": 200.0 },
+    "m_Blocks": [
+      { "m_Id": "blk0000100000000000000000000000004" }
+    ]
+  },
+  "m_PreviewData": {
+    "serializedMesh": { "m_SerializedMesh": "{\"mesh\":{\"instanceID\":0}}", "m_Guid": "" },
+    "preventRotation": false
+  },
+  "m_Path": "Shader Graphs",
+  "m_GraphPrecision": 1,
+  "m_PreviewMode": 2,
+  "m_OutputNode": { "m_Id": "" },
+  "m_SubDatas": [],
+  "m_ActiveTargets": [
+    { "m_Id": "tgt0000100000000000000000000000001" }
+  ],
+  "m_CategoryData": [
+    {
+      "m_Id": "cat0000100000000000000000000000001"
+    }
+  ]
+}
