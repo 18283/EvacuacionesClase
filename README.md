@@ -90,3 +90,7 @@ Al terminar el tiempo límite (**10 minutos** desde que suena la alarma) aparece
 5. Ver: focos apagados, señales en rojo, fuegos, humo y personas evacuando.
 6. Cuando el fuego bloquea la entrada principal, las señales de esa salida pasan a amarillo y las personas salen por las puertas traseras rodeando el edificio hasta `PuntoEncuentro`.
 7. Al terminar el tiempo, revisar `PanelResultados` y reiniciar.
+
+
+## Video y Ejecutable
+[Carpeta en Google Drive (Video demostrativo y Ejecutable .zip)](https://drive.google.com/drive/folders/14aZjqxBCXuXINtqb1IpTVk7AdE4v_TiD?usp=drive_link)
